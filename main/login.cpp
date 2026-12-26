@@ -35,7 +35,7 @@ void sign_in()
     {
         current = s;
         clear_screen();
-        dashboad(s.name,s.id,0,0);
+        dashboad();
     }
     else
     {

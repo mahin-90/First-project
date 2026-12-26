@@ -39,11 +39,22 @@ void add_semester() {
     clear_screen();
 }
 
+// void view_semesters() {
+//     ifstream file("data/courses.txt");
+//     string line;
+//     while (getline(file, line))
+//         cout << line << '\n';
+// }
 void view_semesters() {
-    ifstream file("data/courses.txt");
-    string line;
-    while (getline(file, line))
-        cout << line << '\n';
+    int sem = -1;
+    for (auto c : course::loadAll()) {
+        if (c.semester != sem) {
+            sem = c.semester;
+            cout << "\n--- Semester " << sem << " ---\n";
+        }
+        cout << c.code << " | " << c.name << " | " << c.teacher
+             << " | " << c.cadit << '\n';
+    }
 }
 void delete_semester() {
     string sem, line;

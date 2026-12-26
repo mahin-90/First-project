@@ -3,6 +3,7 @@
 #include<string>
 #include<fstream>
 #include<vector>
+#include<algorithm>
 using namespace std;
 
 
@@ -10,7 +11,7 @@ using namespace std;
 void main_menu();
 void main_menu_switch();
 void dashboad_switch();
-void dashboad(string a,int id,float cgpa,float cedit);
+void dashboad();
 void sign_up();
 void sign_in();
 void delete_user();
@@ -22,8 +23,13 @@ void delete_semester();
 void admin_panel(string pass);
 void verify_admin();
 void edit_marks();
+void view_all_result();
+void view_semester_result();
+void suggestion();
 
 float readNumber();
+float gradePoint(float m);
+float calc_gpa(int sem, float &passed);
 
 class Mark {
 public:
@@ -39,6 +45,13 @@ public:
         for (int i = 2; i < 6; i++) sum += max(v[i], 0.0f);
         return sum;
     }
+    bool complete() {
+    if (v[6] >= 0) return true;
+    for (int i = 0; i < 6; i++)
+        if (v[i] < 0) return false;
+    return true;
+    }
+
 };
 
 class student {
@@ -154,6 +167,8 @@ public:
             c.cadit = stof(cr);      // text to float
             list.push_back(c);
         }
+        stable_sort(list.begin(),list.end(),
+            [](const course &a, const course &b) {return a.semester<b.semester;});
         return list;
     }
 };

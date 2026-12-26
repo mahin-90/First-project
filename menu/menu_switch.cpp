@@ -42,20 +42,33 @@ void dashboad_switch()
     {
         case 1 :
             view_semesters();
+            press_enter();
             clear_screen();
-            dashboad(current.name,current.id,0,0);
+            dashboad();
             break;
         case 2 :
-            
+            view_all_result();
+            press_enter();
+            clear_screen();
+            dashboad();
             break;
         case 3 :
-            // view_current_semester();
+            view_semester_result();
+            press_enter();
+            clear_screen();
+            dashboad();
             break;
         case 4 :
             edit_marks();
-            dashboad(current.name,current.id,0,0);
+            dashboad();
             break;
         case 5 :
+            suggestion();
+            press_enter();
+            clear_screen();
+            dashboad();
+            break;
+        case 6 :
             clear_screen();
             main_menu();
             break;
