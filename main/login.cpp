@@ -33,6 +33,7 @@ void sign_in()
     cin>>pass;
     if(s.load() && pass == s.password)
     {
+        current = s;
         clear_screen();
         dashboad(s.name,s.id,0,0);
     }

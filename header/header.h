@@ -21,30 +21,64 @@ void view_semesters();
 void delete_semester();
 void admin_panel(string pass);
 void verify_admin();
+void edit_marks();
 
-class student{
+float readNumber();
+
+class Mark {
+public:
+    int semester, ctType = 0;   // 1=average, 2=highest, 3=sum
+    string code;
+    // CT1, CT2, Mid, Assignment, Attendance, Final, Total
+    float v[7] = {-1, -1, -1, -1, -1, -1, -1};
+
+    float total() {
+        if (v[6] >= 0) return v[6];
+        float a = max(v[0], 0.0f), b = max(v[1], 0.0f);
+        float sum = ctType == 3 ? a + b : ctType == 2 ? max(a, b) : (a + b) / 2;
+        for (int i = 2; i < 6; i++) sum += max(v[i], 0.0f);
+        return sum;
+    }
+};
+
+class student {
 public:
     int id;
-    string name,password;
-    bool exists()
-    {
+    string name, password;
+    vector<Mark> marks;
+
+    bool exists() {
         ifstream file("data/" + to_string(id) + ".txt");
         return file.good();
     }
-    bool save()
-    {
+
+    bool save() {
         ofstream file("data/" + to_string(id) + ".txt");
-        file << name <<'\n'<< password <<'\n';
+        file << name << '\n' << password << '\n';
+        for (Mark m : marks) {
+            file << m.semester << ' ' << m.code << '|' << m.ctType;
+            for (float x : m.v) file << ' ' << x;
+            file << '\n';
+        }
         return file.good();
     }
-    bool load()
-    {
+
+    bool load() {
         ifstream file("data/" + to_string(id) + ".txt");
-        if(!file) return false;
-        getline(file,name);
-        getline(file,password);
+        if (!file) return false;
+        getline(file, name);
+        getline(file, password);
+        marks.clear();
+        Mark m;
+        while (file >> m.semester) {        // >> m.code >> m.ctType
+            getline(file>>ws,m.code, '|');
+            file>>m.ctType;
+            for (float &x : m.v) file >> x;
+            marks.push_back(m);
+        }
         return true;
     }
+
     bool erase(string pass)
     {
         if(pass != password) return 0;
@@ -52,7 +86,47 @@ public:
         return remove(path.c_str()) == 0;
     }
 
+    Mark& getMark(int sem, string code) {
+        for (Mark &m : marks)
+            if (m.semester == sem && m.code == code) return m;
+        Mark m;
+        m.semester = sem;
+        m.code = code;
+        marks.push_back(m);
+        return marks.back();
+    }
 };
+// class student{
+// public:
+//     int id;
+//     string name,password;
+//     bool exists()
+//     {
+//         ifstream file("data/" + to_string(id) + ".txt");
+//         return file.good();
+//     }
+//     bool save()
+//     {
+//         ofstream file("data/" + to_string(id) + ".txt");
+//         file << name <<'\n'<< password <<'\n';
+//         return file.good();
+//     }
+//     bool load()
+//     {
+//         ifstream file("data/" + to_string(id) + ".txt");
+//         if(!file) return false;
+//         getline(file,name);
+//         getline(file,password);
+//         return true;
+//     }
+//     bool erase(string pass)
+//     {
+//         if(pass != password) return 0;
+//         string path = "data/" + to_string(id) + ".txt";
+//         return remove(path.c_str()) == 0;
+//     }
+
+// };
 
 class course{
 public:
@@ -83,5 +157,6 @@ public:
         return list;
     }
 };
+extern student current;
 
 #endif

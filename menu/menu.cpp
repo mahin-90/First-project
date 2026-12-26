@@ -32,7 +32,8 @@ void dashboad(string a,int id,float cgpa,float cedit)
     cout<<"1.View All Semester"<<nl;
     cout<<"2.View All Semester Result"<<nl;
     cout<<"3.View Current Semester Result"<<nl;
-    cout<<"4.Sign Out "<<nl;
+    cout<<"4.Edit/Update Mark"<<nl;
+    cout<<"5.Sign Out "<<nl;
     cout<<nl<<nl;
     dashboad_switch();
 }

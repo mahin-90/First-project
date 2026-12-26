@@ -2,7 +2,6 @@
 #include<string>
 #include "header.h"
 #define nl "\n"
-#define ql cout<<"==============================================="<<nl
 using namespace std;
 
 void add_semester() {
@@ -15,7 +14,8 @@ void add_semester() {
 
     for (int i = 0; i < total; i++) {
         cout << "Course code: ";
-        cin >> c.code;
+        getline(cin >> ws, c.code);
+        // cin >> c.code;
         cout << "Course name: ";
         getline(cin >> ws, c.name);
         cout << "Teacher name: ";

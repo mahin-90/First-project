@@ -2,7 +2,6 @@
 #include<string>
 #include "header.h"
 #define nl "\n"
-#define ql cout<<"==============================================="<<nl
 using namespace std;
 
 void main_menu_switch()
@@ -25,6 +24,7 @@ void main_menu_switch()
             verify_admin();
             break;
         case 5 :
+            clear_screen();
             return;
         default:
             cout<<"Invalid Input"<<nl;
@@ -42,6 +42,8 @@ void dashboad_switch()
     {
         case 1 :
             view_semesters();
+            clear_screen();
+            dashboad(current.name,current.id,0,0);
             break;
         case 2 :
             
@@ -50,6 +52,11 @@ void dashboad_switch()
             // view_current_semester();
             break;
         case 4 :
+            edit_marks();
+            dashboad(current.name,current.id,0,0);
+            break;
+        case 5 :
+            clear_screen();
             main_menu();
             break;
         default:
