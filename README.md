@@ -1,6 +1,6 @@
 # First-project
 <br>
-A CLI based CGPA Treacker written in c++ to help me manage my academic records, calculate my sgpa and cgpa,and estimate the mark required to achieve target grades.<br><br>
+A CLI based CGPA Treacker written in c++ to help me to manage my academic records, calculate my SGPA and CGPA and estimate the mark required to achieve target grades.<br><br>
 To compile in linux:<br>
 g++ main/main.cpp menu/menu.cpp main/login.cpp main/semester.cpp  menu/menu_switch.cpp -Iheader -o project
 <br><br>
