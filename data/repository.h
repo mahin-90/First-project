@@ -20,6 +20,8 @@ public:
     // Admin
     virtual bool checkAdmin(const std::string &password) = 0;
     virtual bool setAdminPassword(const std::string &password) = 0;
+    virtual bool resetPassword(int, const std::string &) { return false; }
+    virtual std::vector<student> loadUsers() { return {}; }   // id and name only
 
     // Courses
     virtual std::vector<course> loadCourses() = 0;

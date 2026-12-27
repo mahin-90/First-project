@@ -6,6 +6,8 @@
 
 class SqlRepository : public Repository {
 public:
+    std::vector<student> loadUsers() override;
+    bool resetPassword(int id, const std::string &password) override;
     explicit SqlRepository(const QString &databasePath);
 
     bool isOpen() const { return ok; }

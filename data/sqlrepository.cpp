@@ -227,3 +227,25 @@ void SqlRepository::importTextFiles(const QString &folder) {
     saveSetting("imported", "yes");
     if (!db.commit()) db.rollback();
 }
+bool SqlRepository::resetPassword(int id, const std::string &password) {
+    if (password.empty()) return false;
+
+    const QString salt = makeSalt();
+    QSqlQuery q;
+    q.prepare("UPDATE students SET password_hash = ?, salt = ? WHERE id = ?");
+    q.addBindValue(hashPassword(password, salt));
+    q.addBindValue(salt);
+    q.addBindValue(id);
+    return q.exec() && q.numRowsAffected() > 0;
+}
+std::vector<student> SqlRepository::loadUsers() {
+    std::vector<student> list;
+    QSqlQuery q("SELECT id, name FROM students ORDER BY id");
+    while (q.next()) {
+        student s;
+        s.id = q.value(0).toInt();
+        s.name = q.value(1).toString().toStdString();
+        list.push_back(s);
+    }
+    return list;
+}

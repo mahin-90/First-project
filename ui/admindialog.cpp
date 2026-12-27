@@ -18,7 +18,7 @@ AdminDialog::AdminDialog(Repository &repo, QWidget *parent)
 {
     setWindowTitle("Admin Panel");
     // resize(680, 560);
-    resize(780, 560);
+    resize(1050, 560);
 
     auto *layout = new QVBoxLayout(this);
 
@@ -48,9 +48,12 @@ AdminDialog::AdminDialog(Repository &repo, QWidget *parent)
     auto *add = new QPushButton("Add Course");
     auto *remove = new QPushButton("Delete Semester");
     auto *password = new QPushButton("Change Password");
+    
     auto *deleteUser = new QPushButton("Delete Account");
+    auto *reset = new QPushButton("Reset Password");
+    auto *users = new QPushButton("View Users");
     auto *close = new QPushButton("Close");
-    for (QPushButton *b : {add, remove, password, deleteUser, close}) {
+    for (QPushButton *b : {add, remove, password, users, reset, deleteUser, close}) {
     //for (QPushButton *b : {add, remove, password, close}) {
         b->setAutoDefault(false);
         buttons->addWidget(b);
@@ -95,6 +98,57 @@ AdminDialog::AdminDialog(Repository &repo, QWidget *parent)
         if (answer == QMessageBox::Yes && !this->repo.deleteStudent(id))
             QMessageBox::warning(this, "Delete Account",
                                  "Could not delete the account.");
+    });
+
+    connect(reset, &QPushButton::clicked, this, [this] {
+        QDialog dialog(this);
+        dialog.setWindowTitle("Reset User Password");
+        dialog.resize(340, 150);
+
+        auto *form = new QFormLayout(&dialog);
+        auto *idField = new QLineEdit;
+        auto *passwordField = new QLineEdit;
+        idField->setValidator(new QIntValidator(1, 999999999, &dialog));
+        passwordField->setEchoMode(QLineEdit::Password);
+        form->addRow("User ID:", idField);
+        form->addRow("New password:", passwordField);
+
+        auto *box = new QDialogButtonBox(
+            QDialogButtonBox::Save | QDialogButtonBox::Cancel);
+        form->addRow(box);
+        connect(box, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+        connect(box, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+        if (dialog.exec() != QDialog::Accepted) return;
+
+        if (!this->repo.resetPassword(idField->text().toInt(),
+                                      passwordField->text().toStdString()))
+            QMessageBox::warning(this, "Reset Password",
+                "Could not reset. Check the ID and enter a new password.");
+    });
+
+    connect(users, &QPushButton::clicked, this, [this] {
+        std::vector<student> list = this->repo.loadUsers();
+
+        QDialog dialog(this);
+        dialog.setWindowTitle(QString("Users (%1)").arg(list.size()));
+        dialog.resize(380, 400);
+
+        auto *view = new QTableWidget(int(list.size()), 2);
+        view->setHorizontalHeaderLabels({"ID", "Name"});
+        view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+        view->verticalHeader()->hide();
+        view->setEditTriggers(QAbstractItemView::NoEditTriggers);
+
+        for (int i = 0; i < int(list.size()); i++) {
+            view->setItem(i, 0, new QTableWidgetItem(QString::number(list[i].id)));
+            view->setItem(i, 1, new QTableWidgetItem(
+                QString::fromStdString(list[i].name)));
+        }
+
+        auto *box = new QVBoxLayout(&dialog);
+        box->addWidget(view);
+        dialog.exec();
     });
 
     refresh();
